@@ -2,9 +2,9 @@
 name: Deploy Hexo site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: master
+  # Runs when a new release is published
+  release:
+    types: [published]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           submodules: recursive
       - name: Setup Pages
