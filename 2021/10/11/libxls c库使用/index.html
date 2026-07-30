@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"memo.pen22.cn","root":"/","images":"/images","scheme":"Muse","darkmode":true,"version":"8.28.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"hide","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":true,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":{"gitalk":{"order":-2}}},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"}}</script><script src="/js/config.js" defer></script>
+
+
+
+<link rel="canonical" href="https://memo.pen22.cn/2021/10/11/libxls%20c%E5%BA%93%E4%BD%BF%E7%94%A8/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://memo.pen22.cn/2021/10/11/libxls%20c%E5%BA%93%E4%BD%BF%E7%94%A8/","path":"2021/10/11/libxls c库使用/","title":"libxls 简单使用"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>libxls 简单使用 | Memo site</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lozad.js/1.16.0/lozad.min.js" integrity="sha256-mOFREFhqmHeQbXpK2lp4nA3qooVgACfh88fpJftLBbc=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+
+
+
+
+
+  
+
+
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/quicklink/3.0.1/quicklink.umd.js" integrity="sha256-44BednzIpUeQJcY8qtLyarFu0UCCTbgmWOvaoehiFQQ=" crossorigin="anonymous" defer></script>
+  <script class="next-config" data-name="quicklink" type="application/json">{"enable":true,"home":false,"archive":false,"delay":true,"timeout":3000,"priority":true,"url":"https://memo.pen22.cn/2021/10/11/libxls%20c%E5%BA%93%E4%BD%BF%E7%94%A8/"}</script>
+  <script src="/js/third-party/quicklink.js" defer></script>
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Memo site</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">2</span></a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#libxls-%E8%AF%BB%E5%8F%96%E8%A1%A8%E6%A0%BC"><span class="nav-number">1.</span> <span class="nav-text">libxls 读取表格</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4"><span class="nav-number">1.1.</span> <span class="nav-text">步骤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%BA%9B%E7%BB%93%E6%9E%84%E4%BD%93"><span class="nav-number">1.2.</span> <span class="nav-text">一些结构体</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#xlsWorkBook"><span class="nav-number">1.2.1.</span> <span class="nav-text">xlsWorkBook</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#xlsWorkSheet"><span class="nav-number">1.2.2.</span> <span class="nav-text">xlsWorkSheet</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#st-row"><span class="nav-number">1.2.3.</span> <span class="nav-text">st_row</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#st-row-data"><span class="nav-number">1.2.4.</span> <span class="nav-text">st_row_data</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#st-cell"><span class="nav-number">1.2.5.</span> <span class="nav-text">st_cell</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#xlslib-%E5%86%99%E5%85%A5%E8%A1%A8%E6%A0%BC"><span class="nav-number">2.</span> <span class="nav-text">xlslib 写入表格</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AD%A5%E9%AA%A4-1"><span class="nav-number">2.1.</span> <span class="nav-text">步骤</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%BA%9B%E6%8E%A5%E5%8F%A3"><span class="nav-number">2.2.</span> <span class="nav-text">一些接口</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#class-workbook"><span class="nav-number">2.2.1.</span> <span class="nav-text">class workbook</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#class-worksheet"><span class="nav-number">2.2.2.</span> <span class="nav-text">class worksheet</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#class-cell-t"><span class="nav-number">2.2.3.</span> <span class="nav-text">class cell_t</span></a></li></ol></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">pen22</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">5</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+        <span class="site-state-item-count">2</span>
+        <span class="site-state-item-name">分类</span>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">标签</span>
+      </div>
+  </nav>
+</div>
+  <div class="cc-license animated" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" class="cc-opacity" rel="noopener" target="_blank"><img src="https://cdnjs.cloudflare.com/ajax/libs/creativecommons-vocabulary/2020.11.3/assets/license_badges/small/by.svg" alt="Creative Commons"></a>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://memo.pen22.cn/2021/10/11/libxls%20c%E5%BA%93%E4%BD%BF%E7%94%A8/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="pen22">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Memo site">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="libxls 简单使用 | Memo site">
+      <meta itemprop="description" content="libxls与xlslib c库的简单使用...">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          libxls 简单使用
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2021-10-11 15:34:12" itemprop="dateCreated datePublished" datetime="2021-10-11T15:34:12+00:00">2021-10-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-07-30 07:02:45" itemprop="dateModified" datetime="2026-07-30T07:02:45+00:00">2026-07-30</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Linux/" itemprop="url" rel="index"><span itemprop="name">Linux</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">libxls与xlslib c库的简单使用...</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><h2 id="libxls-读取表格"><a href="#libxls-读取表格" class="headerlink" title="libxls 读取表格"></a>libxls 读取表格</h2><h3 id="步骤"><a href="#步骤" class="headerlink" title="步骤"></a>步骤</h3><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">xlsWorkBook</span> <span class="title">pwb</span>;</span></span><br><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">xlsWorkShee</span> <span class="title">pws</span>;</span></span><br><span class="line"></span><br><span class="line">xlsWorkBook* <span class="title function_">xls_open_file</span><span class="params">(<span class="type">const</span> <span class="type">char</span> *file, <span class="type">const</span> <span class="type">char</span>* charset, <span class="type">xls_error_t</span> *outError)</span>;</span><br><span class="line"></span><br><span class="line">pwb = xls_open_file(path, <span class="string">&quot;UTF-8&quot;</span>, &amp;<span class="type">xls_error_t</span>);</span><br><span class="line">pwd = xls_open(path, <span class="string">&quot;UTF-8&quot;</span>);</span><br><span class="line"></span><br><span class="line">xls_SummaryInfo(pwb);	<span class="comment">// 获取表格基本信息</span></span><br><span class="line">pwb-&gt;sheets.count;		<span class="comment">// 工作表数量</span></span><br><span class="line">pwb-&gt;sheets.sheet[i];	<span class="comment">// 工作表</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//获取工作表</span></span><br><span class="line">pws = xls_getWorkSheet(pwb, i); <span class="comment">//i表示第几个，从0开始</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//工作表的行列数</span></span><br><span class="line">pws-&gt;rows.lastrow; <span class="comment">//行数</span></span><br><span class="line">pws-&gt;rows.lastcol; <span class="comment">//列数</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//获取第i行数据</span></span><br><span class="line">data = pws-&gt;rows.row[i];  <span class="comment">//struct st_row_data</span></span><br></pre></td></tr></table></figure>
+<h3 id="一些结构体"><a href="#一些结构体" class="headerlink" title="一些结构体"></a>一些结构体</h3><h4 id="xlsWorkBook"><a href="#xlsWorkBook" class="headerlink" title="xlsWorkBook"></a>xlsWorkBook</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span> <span class="title">xlsWorkBook</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">    <span class="comment">//FILE*		file;</span></span><br><span class="line">    OLE2Stream*	olestr;</span><br><span class="line">    <span class="type">int32_t</span>		filepos;		<span class="comment">// position in file</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">//From Header (BIFF)</span></span><br><span class="line">    BYTE		is5ver;</span><br><span class="line">    BYTE		is1904;</span><br><span class="line">    WORD		type;</span><br><span class="line">    WORD		activeSheetIdx;	<span class="comment">// index of the active sheet</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">//Other data</span></span><br><span class="line">    WORD		codepage;		<span class="comment">// Charset codepage</span></span><br><span class="line">    <span class="type">char</span>*		charset;</span><br><span class="line">    st_sheet	sheets;</span><br><span class="line">    st_sst		sst;			<span class="comment">// SST table</span></span><br><span class="line">    st_xf		xfs;			<span class="comment">// XF table</span></span><br><span class="line">    st_font		fonts;</span><br><span class="line">    st_format	formats;		<span class="comment">// FORMAT table</span></span><br><span class="line"></span><br><span class="line">	<span class="type">char</span>		*summary;		<span class="comment">// ole file</span></span><br><span class="line">	<span class="type">char</span>		*docSummary;	<span class="comment">// ole file</span></span><br><span class="line"></span><br><span class="line">    <span class="type">void</span>        *converter;</span><br><span class="line">    <span class="type">void</span>        *utf16_converter;</span><br><span class="line">    <span class="type">void</span>        *utf8_locale;</span><br><span class="line">&#125;xlsWorkBook;</span><br></pre></td></tr></table></figure>
+
+<h4 id="xlsWorkSheet"><a href="#xlsWorkSheet" class="headerlink" title="xlsWorkSheet"></a>xlsWorkSheet</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span> <span class="class"><span class="keyword">struct</span> <span class="title">xlsWorkSheet</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">    DWORD		filepos;</span><br><span class="line">    WORD		defcolwidth;</span><br><span class="line">    st_row		rows;</span><br><span class="line">    xlsWorkBook *workbook;</span><br><span class="line">    st_colinfo	colinfo;</span><br><span class="line">&#125;</span><br><span class="line">xlsWorkSheet;</span><br></pre></td></tr></table></figure>
+
+<h4 id="st-row"><a href="#st-row" class="headerlink" title="st_row"></a>st_row</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span>	<span class="class"><span class="keyword">struct</span> <span class="title">st_row</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">    <span class="comment">//	DWORD count;</span></span><br><span class="line">    WORD lastcol;	<span class="comment">// numCols - 1</span></span><br><span class="line">    WORD lastrow;	<span class="comment">// numRows - 1</span></span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">st_row_data</span></span></span><br><span class="line"><span class="class">    &#123;</span></span><br><span class="line">        WORD index;</span><br><span class="line">        WORD fcell;</span><br><span class="line">        WORD lcell;</span><br><span class="line">        WORD height;</span><br><span class="line">        WORD flags;</span><br><span class="line">        WORD xf;</span><br><span class="line">        BYTE xfflags;</span><br><span class="line">        st_cell cells;</span><br><span class="line">    &#125;</span><br><span class="line">    * row;</span><br><span class="line">&#125;st_row;</span><br></pre></td></tr></table></figure>
+
+<h4 id="st-row-data"><a href="#st-row-data" class="headerlink" title="st_row_data"></a>st_row_data</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="class"><span class="keyword">struct</span> <span class="title">st_row_data</span> &#123;</span></span><br><span class="line">	WORD index;		<span class="comment">//索引，表示第几行，从0开始计数</span></span><br><span class="line">	WORD fcell; 	<span class="comment">//应该是表示最左边的单元格在哪</span></span><br><span class="line">	WORD lcell; 	<span class="comment">//应该表示最右边的单元格在哪</span></span><br><span class="line">	WORD height; 	<span class="comment">//行高</span></span><br><span class="line">	WORD flags; 	<span class="comment">//</span></span><br><span class="line">	WORD xf; 		<span class="comment">//</span></span><br><span class="line">	BYTE xfflags; 	<span class="comment">//</span></span><br><span class="line">	st_cell cells; 	<span class="comment">//这一行的所有单元格</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+<h4 id="st-cell"><a href="#st-cell" class="headerlink" title="st_cell"></a>st_cell</h4><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">typedef</span>	<span class="class"><span class="keyword">struct</span> <span class="title">st_cell</span></span></span><br><span class="line"><span class="class">&#123;</span></span><br><span class="line">    DWORD count;</span><br><span class="line">    <span class="class"><span class="keyword">struct</span> <span class="title">st_cell_data</span></span></span><br><span class="line"><span class="class">    &#123;</span></span><br><span class="line">        WORD	id;</span><br><span class="line">        WORD	row;		<span class="comment">// 行的索引</span></span><br><span class="line">        WORD	col;		<span class="comment">// 列的索引</span></span><br><span class="line">        WORD	xf;			<span class="comment">// xformat(不知道干嘛)</span></span><br><span class="line">        <span class="type">char</span> *	str;		<span class="comment">// 单元格的值</span></span><br><span class="line">        <span class="type">double</span>	d;			<span class="comment">// 单元格的值（double类型）</span></span><br><span class="line">        <span class="type">int32_t</span>	l;			<span class="comment">// 单元格的值（int32类型）</span></span><br><span class="line">        WORD	width;		<span class="comment">// Width of col</span></span><br><span class="line">        WORD	colspan;	<span class="comment">// 这个单元格占用的列数</span></span><br><span class="line">        WORD	rowspan;	<span class="comment">// 这个单元格占用的行数</span></span><br><span class="line">        BYTE	isHidden;	<span class="comment">// 是否被隐藏 1为是</span></span><br><span class="line">    &#125;</span><br><span class="line">    * cell;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+
+
+<h2 id="xlslib-写入表格"><a href="#xlslib-写入表格" class="headerlink" title="xlslib 写入表格"></a>xlslib 写入表格</h2><h3 id="步骤-1"><a href="#步骤-1" class="headerlink" title="步骤"></a>步骤</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">workbook</span> wb;</span><br><span class="line"><span class="keyword">class</span> <span class="title class_">worksheet</span>* sh;</span><br><span class="line"></span><br><span class="line">sh = wb.<span class="built_in">sheet</span>(shname);	<span class="comment">//创建一个工作表</span></span><br><span class="line"></span><br><span class="line"><span class="comment">//调用worksheet与cell_t中相关接口填充表格</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="一些接口"><a href="#一些接口" class="headerlink" title="一些接口"></a>一些接口</h3><h4 id="class-workbook"><a href="#class-workbook" class="headerlink" title="class workbook"></a>class workbook</h4><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">const</span> <span class="type">char</span>*	<span class="title">version</span><span class="params">()</span> <span class="type">const</span> </span>&#123; <span class="keyword">return</span> XLSLIB_VERSION; &#125;</span><br><span class="line"></span><br><span class="line"><span class="function">worksheet*	<span class="title">sheet</span><span class="params">(<span class="type">const</span> std::string&amp; sheetname)</span></span>;</span><br><span class="line"><span class="function">worksheet*	<span class="title">sheet</span><span class="params">(<span class="type">const</span> xlslib_strings::ustring&amp; sheetname)</span></span>;</span><br><span class="line"><span class="function">worksheet*	<span class="title">GetSheet</span><span class="params">(<span class="type">unsigned16_t</span> sheetnum)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">expression_node_factory_t</span>&amp; <span class="title">GetFormulaFactory</span><span class="params">(<span class="type">void</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">font_t</span>*		<span class="title">font</span><span class="params">(<span class="type">unsigned8_t</span> fontnum)</span></span>; <span class="comment">// use as a way to get a font to modify</span></span><br><span class="line"><span class="function"><span class="type">font_t</span>*		<span class="title">font</span><span class="params">(<span class="type">const</span> std::string&amp; name)</span></span>;</span><br><span class="line"><span class="function"><span class="type">format_t</span>*	<span class="title">format</span><span class="params">(<span class="type">const</span> std::string&amp; formatstr)</span></span>;</span><br><span class="line"><span class="function"><span class="type">format_t</span>*	<span class="title">format</span><span class="params">(<span class="type">const</span> xlslib_strings::ustring&amp; formatstr)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">bool</span>		<span class="title">setColor</span><span class="params">(<span class="type">unsigned8_t</span> r, <span class="type">unsigned8_t</span> g, <span class="type">unsigned8_t</span> b, <span class="type">unsigned8_t</span> idx)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">xf_t</span>*		<span class="title">xformat</span><span class="params">(<span class="type">void</span>)</span></span>;</span><br><span class="line"><span class="function"><span class="type">xf_t</span>*		<span class="title">xformat</span><span class="params">(<span class="type">font_t</span>* font)</span></span>;</span><br><span class="line"><span class="function"><span class="type">xf_t</span>*		<span class="title">xformat</span><span class="params">(<span class="type">format_t</span> *format)</span></span>;</span><br><span class="line"><span class="function"><span class="type">xf_t</span>*		<span class="title">xformat</span><span class="params">(<span class="type">font_t</span>* font, <span class="type">format_t</span> *format)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">ifdef</span> HAVE_WORKING_ICONV</span></span><br><span class="line">	<span class="function"><span class="type">int</span>			<span class="title">iconvInType</span><span class="params">(<span class="type">const</span> <span class="type">char</span> *inType)</span></span>;</span><br><span class="line"><span class="meta">#<span class="keyword">endif</span></span></span><br><span class="line"></span><br><span class="line">	<span class="function"><span class="type">bool</span>		<span class="title">property</span><span class="params">(<span class="type">property_t</span> prop, <span class="type">const</span> std::string&amp; content)</span></span>;</span><br><span class="line"></span><br><span class="line">	<span class="function"><span class="type">void</span>		<span class="title">windPosition</span><span class="params">(<span class="type">unsigned16_t</span> horz, <span class="type">unsigned16_t</span> vert)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span>		<span class="title">windSize</span><span class="params">(<span class="type">unsigned16_t</span> width, <span class="type">unsigned16_t</span> height)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span>		<span class="title">firstTab</span><span class="params">(<span class="type">unsigned16_t</span> firstTab)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span>		<span class="title">tabBarWidth</span><span class="params">(<span class="type">unsigned16_t</span> width)</span></span>;</span><br><span class="line"></span><br><span class="line">	<span class="function"><span class="type">int</span>			<span class="title">Dump</span><span class="params">(<span class="type">const</span> std::string&amp; filename)</span></span>;</span><br></pre></td></tr></table></figure>
+
+<h4 id="class-worksheet"><a href="#class-worksheet" class="headerlink" title="class worksheet"></a>class worksheet</h4><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="type">void</span> <span class="title">MakeActive</span><span class="params">()</span></span>;   <span class="comment">// makes this sheet come up first</span></span><br><span class="line"><span class="function"><span class="type">size_t</span> <span class="title">NumCells</span><span class="params">()</span> <span class="type">const</span> </span>&#123; <span class="keyword">return</span> m_Cells.<span class="built_in">size</span>(); &#125;</span><br><span class="line"><span class="function"><span class="type">unsigned16_t</span> <span class="title">GetIndex</span><span class="params">()</span> <span class="type">const</span> </span>&#123; <span class="keyword">return</span> sheetIndex; &#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">FindCell</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col)</span> <span class="type">const</span></span>;</span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">FindCellOrMakeBlank</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">GetFirstLastRowsAndColumns</span><span class="params">(<span class="type">unsigned32_t</span>* first_row, <span class="type">unsigned32_t</span>* last_row, <span class="type">unsigned32_t</span>* first_col, <span class="type">unsigned32_t</span>* last_col)</span></span>; <span class="comment">/* [i_a] */</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// Cell operations</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">merge</span><span class="params">(<span class="type">unsigned32_t</span> first_row, <span class="type">unsigned32_t</span> first_col, <span class="type">unsigned32_t</span> last_row, <span class="type">unsigned32_t</span> last_col)</span></span>;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">colwidth</span><span class="params">(<span class="type">unsigned32_t</span> col, <span class="type">unsigned16_t</span> width, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>; <span class="comment">// sets column widths to 1/256 x width of &quot;0&quot;</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">rowheight</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned16_t</span> heightInTwips, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>; <span class="comment">// twips</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">defaultRowHeight</span><span class="params">(<span class="type">unsigned16_t</span> width, <span class="type">bool</span> hidden = <span class="literal">false</span>)</span> </span>&#123; defRowHeight = width; defRowsHidden = hidden; &#125; <span class="comment">// sets column widths to 1/256 x width of &quot;0&quot;</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">defaultColwidth</span><span class="params">(<span class="type">unsigned16_t</span> width)</span> </span>&#123; defColWidth = width; &#125; <span class="comment">// in points (Excel uses twips, 1/20th of a point, but xlslib didn&#x27;t)</span></span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">formula_t</span>* <span class="title">formula_data</span><span class="params">()</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// Ranges</span></span><br><span class="line"><span class="function">range* <span class="title">rangegroup</span><span class="params">(<span class="type">unsigned32_t</span> row1, <span class="type">unsigned32_t</span> col1, <span class="type">unsigned32_t</span> row2, <span class="type">unsigned32_t</span> col2)</span></span>;</span><br><span class="line"><span class="comment">// Cells</span></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">blank</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">label</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">const</span> std::string&amp; strlabel, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">label</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">const</span> xlslib_strings::ustring&amp; strlabel, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">number</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">double</span> numval, <span class="type">format_number_t</span> fmtval, <span class="type">xf_t</span>* pxformat)</span></span>;  <span class="comment">// Deprecated</span></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">number</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">double</span> numval, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"><span class="comment">// 536870911 &gt;= numval &gt;= -536870912</span></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">number</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">signed32_t</span> numval, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">number</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">unsigned32_t</span> numval, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">boolean</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col,<span class="type">bool</span> boolval, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">error</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">errcode_t</span> errorcode, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">note</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">const</span> std::string&amp; remark, <span class="type">const</span> std::string&amp; author, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">note</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">const</span> xlslib_strings::ustring&amp; remark, <span class="type">const</span> xlslib_strings::ustring&amp; author, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">formula</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">expression_node_t</span>* expression_root, <span class="type">bool</span> auto_destruct_expression_tree = <span class="literal">false</span>, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"><span class="function"><span class="type">cell_t</span>* <span class="title">formula</span><span class="params">(<span class="type">unsigned32_t</span> row, <span class="type">unsigned32_t</span> col, <span class="type">formula_t</span> *formula, <span class="type">xf_t</span>* pxformat = <span class="literal">NULL</span>)</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">validate</span><span class="params">(<span class="type">const</span> <span class="type">range_t</span> *crange, <span class="type">unsigned32_t</span> options, <span class="type">const</span> <span class="type">formula_t</span> *cond1 = <span class="literal">NULL</span>, <span class="type">const</span> <span class="type">formula_t</span> *cond2 = <span class="literal">NULL</span>,<span class="type">const</span> std::string&amp; promptTitle = std::string(), <span class="type">const</span> std::string&amp; promptText = std::string(), <span class="type">const</span> std::string&amp; errorTitle = std::string(), <span class="type">const</span> std::string&amp; errorText = std::string())</span></span>;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">validate</span><span class="params">(<span class="type">const</span> <span class="type">range_t</span> *crange, <span class="type">unsigned32_t</span> options,<span class="type">const</span> <span class="type">formula_t</span> *cond1 = <span class="literal">NULL</span>, <span class="type">const</span> <span class="type">formula_t</span> *cond2 = <span class="literal">NULL</span>,<span class="type">const</span> xlslib_strings::ustring&amp; promptTitle = xlslib_strings::ustring(), <span class="type">const</span> xlslib_strings::ustring&amp; promptText = xlslib_strings::ustring(), <span class="type">const</span> xlslib_strings::ustring&amp; errorTitle = xlslib_strings::ustring(), <span class="type">const</span> xlslib_strings::ustring&amp; errorText = xlslib_strings::ustring())</span></span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// define a cell (label, number, etc) - apply proper url (http://blah.blah), possible text mark too (minus the &#x27;#&#x27;)</span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">hyperLink</span><span class="params">(<span class="type">const</span> <span class="type">cell_t</span> *cell, <span class="type">const</span> std::string&amp; url, <span class="type">const</span> std::string&amp; mark = std::string())</span></span>;</span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">hyperLink</span><span class="params">(<span class="type">const</span> <span class="type">cell_t</span> *cell, <span class="type">const</span> xlslib_strings::ustring&amp; url, <span class="type">const</span> xlslib_strings::ustring&amp; mark = xlslib_strings::ustring())</span></span>;</span><br></pre></td></tr></table></figure>
+
+<h4 id="class-cell-t"><a href="#class-cell-t" class="headerlink" title="class cell_t"></a>class cell_t</h4><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span>: <span class="comment">// xf_i interface</span></span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">font</span><span class="params">(<span class="type">font_t</span>* font)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">format</span><span class="params">(<span class="type">format_number_t</span> formatidx)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">format</span><span class="params">(<span class="type">format_t</span>* format)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">halign</span><span class="params">(<span class="type">halign_option_t</span> ha_option)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">valign</span><span class="params">(<span class="type">valign_option_t</span> va_option)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">indent</span><span class="params">(<span class="type">indent_option_t</span> indent_option)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">orientation</span><span class="params">(<span class="type">txtori_option_t</span> ori_option)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fillfgcolor</span><span class="params">(<span class="type">color_name_t</span> color)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fillfgcolor</span><span class="params">(<span class="type">unsigned8_t</span> color)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fillbgcolor</span><span class="params">(<span class="type">color_name_t</span> color)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fillbgcolor</span><span class="params">(<span class="type">unsigned8_t</span> color)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fillstyle</span><span class="params">(<span class="type">fill_option_t</span> fill)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">locked</span><span class="params">(<span class="type">bool</span> locked_opt)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">hidden</span><span class="params">(<span class="type">bool</span> hidden_opt)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">wrap</span><span class="params">(<span class="type">bool</span> wrap_opt)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">borderstyle</span><span class="params">(<span class="type">border_side_t</span> side, <span class="type">border_style_t</span> style)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">bordercolor</span><span class="params">(<span class="type">border_side_t</span> side, <span class="type">color_name_t</span> color)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">bordercolor</span><span class="params">(<span class="type">border_side_t</span> side, <span class="type">unsigned8_t</span> color)</span></span>;</span><br><span class="line"><span class="keyword">public</span>: <span class="comment">//font_i interface</span></span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontname</span><span class="params">(<span class="type">const</span> std::string&amp; fntname)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontheight</span><span class="params">(<span class="type">unsigned16_t</span> fntheight)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontbold</span><span class="params">(<span class="type">boldness_option_t</span> fntboldness)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontunderline</span><span class="params">(<span class="type">underline_option_t</span> fntunderline)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontscript</span><span class="params">(<span class="type">script_option_t</span> fntscript)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontcolor</span><span class="params">(<span class="type">color_name_t</span> fntcolor)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontcolor</span><span class="params">(<span class="type">unsigned8_t</span> fntcolor)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontitalic</span><span class="params">(<span class="type">bool</span> italic)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontstrikeout</span><span class="params">(<span class="type">bool</span> so)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontoutline</span><span class="params">(<span class="type">bool</span> ol)</span></span>;</span><br><span class="line">	<span class="function"><span class="type">void</span> <span class="title">fontshadow</span><span class="params">(<span class="type">bool</span> sh)</span></span>;</span><br></pre></td></tr></table></figure>
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>本文作者： </strong>pen22
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://memo.pen22.cn/2021/10/11/libxls%20c%E5%BA%93%E4%BD%BF%E7%94%A8/" title="libxls 简单使用">https://memo.pen22.cn/2021/10/11/libxls c库使用/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/libxls/" rel="tag"># libxls</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2021/09/21/ubuntu%2020.04%20%E7%A3%81%E7%9B%98%E6%89%A9%E5%AE%B9/" rel="prev" title="Ubuntu 20.04 磁盘扩容">
+                  <i class="fa fa-angle-left"></i> Ubuntu 20.04 磁盘扩容
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2026/07/29/hello/" rel="next" title="hello">
+                  hello <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">pen22</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/muse/" rel="noopener" target="_blank">NexT.Muse</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
